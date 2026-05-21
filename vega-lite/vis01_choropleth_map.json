@@ -1,0 +1,61 @@
+{
+  "$schema": "https://vega.github.io/schema/vega-lite/v5.json",
+  "title": {
+    "text": "Where Languages Other Than English Are Spoken",
+    "subtitle": "Share of population speaking a non-English language at home, 2021",
+    "fontSize": 16,
+    "subtitleFontSize": 12,
+    "subtitleColor": "#6b7280",
+    "anchor": "start"
+  },
+  "width": "container",
+  "height": 420,
+  "projection": {
+    "type": "mercator",
+    "center": [133, -27],
+    "scale": 700
+  },
+  "layer": [
+    {
+      "data": {
+  "url": "https://raw.githubusercontent.com/tonywr71/GeoJson-Data/master/australian-states.json",
+  "format": {
+    "type": "topojson",
+    "feature": "austates"
+  }
+},
+      "transform": [
+        {
+          "lookup": "properties.STATE_NAME",
+          "from": {
+            "data": { "url": "data/language_by_city.csv" },
+            "key": "state",
+            "fields": ["other_language_pct", "city"]
+          }
+        }
+      ],
+      "mark": {
+        "type": "geoshape",
+        "stroke": "white",
+        "strokeWidth": 1.5
+      },
+      "encoding": {
+        "color": {
+          "field": "other_language_pct",
+          "type": "quantitative",
+          "scale": {
+            "scheme": "orangered",
+            "domain": [5, 42]
+          },
+          "title": "Non-English speakers (%)",
+          "legend": { "orient": "bottom-right" }
+        },
+        "tooltip": [
+          { "field": "city", "type": "nominal", "title": "Capital City Region" },
+          { "field": "other_language_pct", "type": "quantitative", "title": "Non-English (%)", "format": ".1f" }
+        ]
+      }
+    }
+  ],
+  "config": { "view": { "stroke": null } }
+}

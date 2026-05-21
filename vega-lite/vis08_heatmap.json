@@ -1,0 +1,41 @@
+{
+  "$schema": "https://vega.github.io/schema/vega-lite/v5.json",
+  "title": {
+    "text": "Which Language Is Dominant in Each City?",
+    "subtitle": "Darker = more speakers of that language in that city. Vietnamese dominates in Melbourne.",
+    "fontSize": 16,
+    "subtitleFontSize": 12,
+    "subtitleColor": "#6b7280",
+    "anchor": "start"
+  },
+  "width": "container",
+  "height": 260,
+  "data": { "url": "data/languages_by_city_long.csv" },
+  "mark": { "type": "rect" },
+  "encoding": {
+    "y": {
+      "field": "city",
+      "type": "nominal",
+      "title": null,
+      "axis": { "labelFontSize": 11 }
+    },
+    "x": {
+      "field": "language",
+      "type": "nominal",
+      "title": null,
+      "axis": { "labelAngle": -30, "labelFontSize": 11 }
+    },
+    "color": {
+      "field": "speakers",
+      "type": "quantitative",
+      "title": "Speakers",
+      "scale": { "scheme": "oranges" },
+      "legend": { "format": ".2s" }
+    },
+    "tooltip": [
+      { "field": "city", "type": "nominal", "title": "City" },
+      { "field": "language", "type": "nominal", "title": "Language" },
+      { "field": "speakers", "type": "quantitative", "title": "Speakers", "format": "," }
+    ]
+  }
+}

@@ -1,0 +1,40 @@
+{
+  "$schema": "https://vega.github.io/schema/vega-lite/v5.json",
+  "title": {
+    "text": "Sydney and Melbourne Are Australia's Most Multilingual Cities",
+    "subtitle": "Share of population speaking a non-English language at home, 2021",
+    "fontSize": 16,
+    "subtitleFontSize": 12,
+    "subtitleColor": "#6b7280",
+    "anchor": "start"
+  },
+  "width": "container",
+  "height": 280,
+  "data": { "url": "data/language_by_city.csv" },
+  "mark": {
+    "type": "point",
+    "filled": true,
+    "size": 160,
+    "color": "#c0392b"
+  },
+  "encoding": {
+    "y": {
+      "field": "city",
+      "type": "nominal",
+      "sort": "-x",
+      "title": null,
+      "axis": { "labelFontSize": 12 }
+    },
+    "x": {
+      "field": "other_language_pct",
+      "type": "quantitative",
+      "title": "Population speaking a non-English language (%)",
+      "axis": { "format": ".0f", "grid": true, "gridDash": [3, 3] }
+    },
+    "tooltip": [
+      { "field": "city", "type": "nominal", "title": "City" },
+      { "field": "other_language_pct", "type": "quantitative", "title": "Non-English (%)", "format": ".1f" },
+      { "field": "top_language", "type": "nominal", "title": "Top language" }
+    ]
+  }
+}

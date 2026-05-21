@@ -1,0 +1,39 @@
+{
+  "$schema": "https://vega.github.io/schema/vega-lite/v5.json",
+  "width": "container",
+  "height": 180,
+  "data": {
+    "values": [
+      { "value": "5.66M", "label": "Australians speak a language", "label2": "other than English at home", "x": 1 },
+      { "value": "22.3%", "label": "of the total", "label2": "Australian population", "x": 2 },
+      { "value": "350+", "label": "languages spoken", "label2": "across Australia", "x": 3 }
+    ]
+  },
+  "layer": [
+    {
+      "mark": { "type": "text", "fontSize": 42, "fontWeight": "bold", "dy": -25 },
+      "encoding": {
+        "x": { "field": "x", "type": "ordinal", "axis": null, "scale": { "paddingOuter": 0.5 } },
+        "text": { "field": "value", "type": "nominal" },
+        "color": { "value": "#c0392b" }
+      }
+    },
+    {
+      "mark": { "type": "text", "fontSize": 13, "dy": 10 },
+      "encoding": {
+        "x": { "field": "x", "type": "ordinal", "axis": null },
+        "text": { "field": "label", "type": "nominal" },
+        "color": { "value": "#374151" }
+      }
+    },
+    {
+      "mark": { "type": "text", "fontSize": 13, "dy": 28 },
+      "encoding": {
+        "x": { "field": "x", "type": "ordinal", "axis": null },
+        "text": { "field": "label2", "type": "nominal" },
+        "color": { "value": "#374151" }
+      }
+    }
+  ],
+  "config": { "view": { "stroke": null } }
+}

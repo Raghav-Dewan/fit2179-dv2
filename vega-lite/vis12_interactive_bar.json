@@ -1,0 +1,54 @@
+{
+  "$schema": "https://vega.github.io/schema/vega-lite/v5.json",
+  "title": {
+    "text": "Click a Language in the Legend to Compare Its Presence Across Cities",
+    "subtitle": "Unselected languages fade. Click again to reset. Tooltip shows exact speaker counts.",
+    "fontSize": 16,
+    "subtitleFontSize": 12,
+    "subtitleColor": "#6b7280",
+    "anchor": "start"
+  },
+  "width": "container",
+  "height": 320,
+  "data": { "url": "data/languages_by_city_long.csv" },
+  "params": [
+    {
+      "name": "language_select",
+      "select": { "type": "point", "fields": ["language"] },
+      "bind": "legend"
+    }
+  ],
+  "mark": { "type": "bar", "cornerRadiusEnd": 3 },
+  "encoding": {
+    "x": {
+      "field": "city",
+      "type": "nominal",
+      "title": null,
+      "axis": { "labelAngle": -25, "labelFontSize": 11 }
+    },
+    "y": {
+      "field": "speakers",
+      "type": "quantitative",
+      "title": "Speakers",
+      "axis": { "format": ",d", "grid": true, "gridDash": [3, 3] }
+    },
+    "color": {
+      "field": "language",
+      "type": "nominal",
+      "title": "Language",
+      "scale": {
+        "domain": ["Mandarin", "Cantonese", "Arabic", "Vietnamese", "Punjabi"],
+        "range": ["#e63946", "#457b9d", "#2a9d8f", "#e9c46a", "#f4a261"]
+      }
+    },
+    "opacity": {
+      "condition": { "param": "language_select", "value": 1 },
+      "value": 0.1
+    },
+    "tooltip": [
+      { "field": "language", "type": "nominal", "title": "Language" },
+      { "field": "city", "type": "nominal", "title": "City" },
+      { "field": "speakers", "type": "quantitative", "title": "Speakers", "format": ",d" }
+    ]
+  }
+}

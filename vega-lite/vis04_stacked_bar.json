@@ -1,0 +1,54 @@
+{
+  "$schema": "https://vega.github.io/schema/vega-lite/v5.json",
+  "title": {
+    "text": "How Language Composition Differs Across Australia's Capitals (2021)",
+    "subtitle": "Each bar = 100% of non-English speakers in that city. Colour = language group.",
+    "fontSize": 16,
+    "subtitleFontSize": 12,
+    "subtitleColor": "#6b7280",
+    "anchor": "start"
+  },
+  "width": "container",
+  "height": 320,
+  "data": { "url": "data/language_by_city.csv" },
+  "transform": [
+    {
+      "fold": ["mandarin_pct", "arabic_pct", "vietnamese_pct", "cantonese_pct", "punjabi_pct"],
+      "as": ["language_group", "pct"]
+    },
+    {
+      "calculate": "replace(datum.language_group, '_pct', '')",
+      "as": "language_label"
+    }
+  ],
+  "mark": { "type": "bar" },
+  "encoding": {
+    "y": {
+      "field": "city",
+      "type": "nominal",
+      "sort": "-x",
+      "title": null
+    },
+    "x": {
+      "field": "pct",
+      "type": "quantitative",
+      "stack": "normalize",
+      "title": "Share of non-English speakers (%)",
+      "axis": { "format": "%" }
+    },
+    "color": {
+      "field": "language_label",
+      "type": "nominal",
+      "title": "Language",
+      "scale": {
+        "domain": ["mandarin", "arabic", "vietnamese", "cantonese", "punjabi"],
+        "range": ["#e63946", "#457b9d", "#2a9d8f", "#e9c46a", "#f4a261"]
+      }
+    },
+    "tooltip": [
+      { "field": "city", "type": "nominal", "title": "City" },
+      { "field": "language_label", "type": "nominal", "title": "Language" },
+      { "field": "pct", "type": "quantitative", "title": "Share (%)", "format": ".1f" }
+    ]
+  }
+}

@@ -1,0 +1,56 @@
+{
+  "$schema": "https://vega.github.io/schema/vega-lite/v5.json",
+  "title": {
+    "text": "Australia's Top 10 Non-English Languages (2021)",
+    "subtitle": "Punjabi has grown fastest, overtaking Greek and Italian which are in decline",
+    "fontSize": 16,
+    "subtitleFontSize": 12,
+    "subtitleColor": "#6b7280",
+    "anchor": "start"
+  },
+  "width": "container",
+  "height": 340,
+  "data": { "url": "data/top_languages_australia.csv" },
+  "layer": [
+    {
+      "mark": { "type": "bar", "cornerRadiusEnd": 3 },
+      "encoding": {
+        "y": {
+          "field": "language",
+          "type": "nominal",
+          "sort": "-x",
+          "title": null,
+          "axis": { "labelFontSize": 12 }
+        },
+        "x": {
+          "field": "speakers_2021",
+          "type": "quantitative",
+          "title": "Speakers in 2021",
+          "axis": { "format": ".2s", "grid": true, "gridDash": [3, 3] }
+        },
+        "color": {
+          "condition": {
+            "test": "datum.change_pct > 0",
+            "value": "#c0392b"
+          },
+          "value": "#457b9d"
+        },
+        "tooltip": [
+          { "field": "language", "type": "nominal", "title": "Language" },
+          { "field": "speakers_2021", "type": "quantitative", "title": "Speakers (2021)", "format": "," },
+          { "field": "speakers_2016", "type": "quantitative", "title": "Speakers (2016)", "format": "," },
+          { "field": "change_pct", "type": "quantitative", "title": "Change (%)", "format": ".1f" }
+        ]
+      }
+    },
+    {
+      "mark": { "type": "text", "align": "left", "dx": 5, "fontSize": 10 },
+      "encoding": {
+        "y": { "field": "language", "type": "nominal", "sort": "-x" },
+        "x": { "field": "speakers_2021", "type": "quantitative" },
+        "text": { "field": "speakers_2021", "type": "quantitative", "format": ",.0f" },
+        "color": { "value": "#6b7280" }
+      }
+    }
+  ]
+}

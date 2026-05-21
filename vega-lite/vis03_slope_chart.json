@@ -1,0 +1,55 @@
+{
+  "$schema": "https://vega.github.io/schema/vega-lite/v5.json",
+  "title": {
+    "text": "Every Capital City Became More Multilingual Between 2016 and 2021",
+    "subtitle": "Slope = rate of change. Steeper = faster growth in non-English speaking population.",
+    "fontSize": 16,
+    "subtitleFontSize": 12,
+    "subtitleColor": "#6b7280",
+    "anchor": "start"
+  },
+  "width": "container",
+  "height": 380,
+  "data": { "url": "data/language_change_2016_2021.csv" },
+  "layer": [
+    {
+      "mark": { "type": "line", "strokeWidth": 2 },
+      "encoding": {
+        "x": {
+          "field": "year",
+          "type": "ordinal",
+          "sort": null,
+          "title": null,
+          "axis": { "labelFontSize": 13, "grid": false }
+        },
+        "y": {
+          "field": "other_language_pct",
+          "type": "quantitative",
+          "title": "Non-English speakers (%)",
+          "scale": { "domain": [0, 45] },
+          "axis": { "grid": true, "gridDash": [3, 3] }
+        },
+        "color": {
+          "field": "city",
+          "type": "nominal",
+          "scale": { "scheme": "category10" },
+          "legend": { "title": "City", "orient": "right" }
+        },
+        "detail": { "field": "city", "type": "nominal" }
+      }
+    },
+    {
+      "mark": { "type": "point", "filled": true, "size": 80 },
+      "encoding": {
+        "x": { "field": "year", "type": "ordinal", "sort": null },
+        "y": { "field": "other_language_pct", "type": "quantitative" },
+        "color": { "field": "city", "type": "nominal", "scale": { "scheme": "category10" } },
+        "tooltip": [
+          { "field": "city", "type": "nominal", "title": "City" },
+          { "field": "year", "type": "ordinal", "title": "Year" },
+          { "field": "other_language_pct", "type": "quantitative", "title": "Non-English (%)", "format": ".1f" }
+        ]
+      }
+    }
+  ]
+}

@@ -1,0 +1,58 @@
+{
+  "$schema": "https://vega.github.io/schema/vega-lite/v5.json",
+  "title": {
+    "text": "Multilingual Suburbs Tend to Have Lower Socioeconomic Scores",
+    "subtitle": "But the relationship is not absolute: some highly multilingual suburbs are also highly advantaged",
+    "fontSize": 16,
+    "subtitleFontSize": 12,
+    "subtitleColor": "#6b7280",
+    "anchor": "start"
+  },
+  "width": "container",
+  "height": 420,
+  "data": { "url": "data/seifa_language_suburbs.csv" },
+  "layer": [
+    {
+      "mark": { "type": "point", "filled": true, "size": 100, "opacity": 0.75 },
+      "encoding": {
+        "x": {
+          "field": "multilingual_pct",
+          "type": "quantitative",
+          "title": "Population speaking a language other than English (%)",
+          "scale": { "domain": [15, 80] },
+          "axis": { "grid": true, "gridDash": [3, 3] }
+        },
+        "y": {
+          "field": "seifa_irsad_score",
+          "type": "quantitative",
+          "title": "SEIFA IRSAD Score (higher = more advantaged)",
+          "scale": { "domain": [820, 1140] },
+          "axis": { "grid": true, "gridDash": [3, 3] }
+        },
+        "color": {
+          "field": "city",
+          "type": "nominal",
+          "title": "City",
+          "scale": { "scheme": "category10" }
+        },
+        "tooltip": [
+          { "field": "suburb", "type": "nominal", "title": "Suburb" },
+          { "field": "city", "type": "nominal", "title": "City" },
+          { "field": "multilingual_pct", "type": "quantitative", "title": "Non-English (%)", "format": ".1f" },
+          { "field": "seifa_irsad_score", "type": "quantitative", "title": "SEIFA Score" },
+          { "field": "seifa_decile", "type": "ordinal", "title": "SEIFA Decile" }
+        ]
+      }
+    },
+    {
+      "mark": { "type": "line", "color": "#333333", "strokeDash": [4, 4], "strokeWidth": 1.5 },
+      "transform": [
+        { "regression": "seifa_irsad_score", "on": "multilingual_pct" }
+      ],
+      "encoding": {
+        "x": { "field": "multilingual_pct", "type": "quantitative" },
+        "y": { "field": "seifa_irsad_score", "type": "quantitative" }
+      }
+    }
+  ]
+}
